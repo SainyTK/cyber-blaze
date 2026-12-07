@@ -53,6 +53,8 @@ That player's browser tab hosts the room.
 Others choose JOIN ROOM, or open the link.
 A device that joins online can carry more than one local player, up to four players in the room.
 
+![An online lobby with room code DQJVN, where Player 1 picked Kestrel and Player 2 picked Cinder](docs/media/coop-lobby.png)
+
 Default keyboard controls for player one:
 
 | Action                  | Key                 |
