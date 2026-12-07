@@ -16,11 +16,12 @@ import { input } from '../input';
 import { createBitmapFont, Renderer } from '../render';
 import { copyText } from '../services/clipboard';
 import {
+  GuestTransport,
+  HostTransport,
   type LocalSeat,
   LoopbackTransport,
   MatchClient,
   type RoomTransport,
-  SocketTransport,
   type TransportHandlers,
 } from '../session';
 import {
@@ -212,7 +213,7 @@ export class App {
 
   private requestHitStop(frames: number): void {
     const transport = this.transport;
-    if (transport?.authoritativeLocally && localSlots.value.length === 1) {
+    if (transport?.pausable && localSlots.value.length === 1) {
       this.hitStopFrames = Math.max(this.hitStopFrames, frames);
     }
   }
@@ -500,7 +501,7 @@ export class App {
     input.update();
     const match = this.match;
     const transport = this.transport;
-    const paused = overlay.value === 'pause' && transport?.authoritativeLocally === true;
+    const paused = overlay.value === 'pause' && transport?.pausable === true;
     let scale = 1;
     if (this.slowMotion > 0) {
       this.slowMotion -= delta;
@@ -657,7 +658,7 @@ export class App {
         if (this.pendingRoomCode) {
           const code = this.pendingRoomCode;
           this.pendingRoomCode = null;
-          this.joinOnline(code);
+          this.goOnline(code);
         }
       },
       startOffline: () => {
@@ -671,8 +672,8 @@ export class App {
         };
         this.transport = new LoopbackTransport(this.localPlayers(1), this.handlers());
       },
-      createOnlineRoom: () => this.joinOnline(null),
-      joinOnlineRoom: (code) => this.joinOnline(code.trim().toUpperCase()),
+      createOnlineRoom: () => this.goOnline(null),
+      joinOnlineRoom: (code) => this.goOnline(code.trim().toUpperCase()),
       leaveRoom: () => {
         this.endSession();
         window.history.replaceState(null, '', window.location.pathname);
@@ -732,7 +733,7 @@ export class App {
     };
   }
 
-  private joinOnline(code: string | null): void {
+  private goOnline(code: string | null): void {
     this.endSession();
     connection.value = {
       mode: 'online',
@@ -741,6 +742,9 @@ export class App {
       pingMs: 0,
       shareUrl: '',
     };
-    this.transport = new SocketTransport({ code, players: this.localPlayers(1) }, this.handlers());
+    const players = this.localPlayers(1);
+    this.transport = code
+      ? new GuestTransport(code, players, this.handlers())
+      : new HostTransport(players, this.handlers());
   }
 }

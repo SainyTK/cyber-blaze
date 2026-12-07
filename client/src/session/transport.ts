@@ -12,6 +12,7 @@ export interface TransportHandlers {
 
 export interface RoomTransport {
   readonly authoritativeLocally: boolean;
+  readonly pausable: boolean;
   send(message: ClientMessage): void;
   sendInputs(localIndex: number, frames: InputFrame[]): void;
   tick(): void;

@@ -10,8 +10,7 @@ export const INPUT_QUEUE_LIMIT = 8;
 export const ENEMY_HISTORY_TICKS = 24;
 export const ROOM_CODE_LENGTH = 5;
 export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-export const DEFAULT_SERVER_PORT = 8787;
-export const WEBSOCKET_PATH = '/ws';
+export const PROTOCOL_VERSION = 1;
 
 export const BUILD_REACH = 84;
 export const SELL_WINDOW_TICKS = 8 * TICK_RATE;

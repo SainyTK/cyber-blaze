@@ -52,11 +52,13 @@ export function firstFreeHero(state: RoomState): HeroId | null {
   return HERO_IDS.find((heroId) => !heroTaken(state, heroId, -1)) ?? null;
 }
 
-export function sanitizeName(name: string, fallback: string): string {
+const DEFAULT_NAME = /^PLAYER \d$/;
+
+export function sanitizeName(name: string, slot: number): string {
   const cleaned = name
     .replace(/[^\x20-\x7e]/g, '')
     .trim()
     .slice(0, 12)
     .toUpperCase();
-  return cleaned.length > 0 ? cleaned : fallback;
+  return cleaned.length > 0 && !DEFAULT_NAME.test(cleaned) ? cleaned : `PLAYER ${slot + 1}`;
 }

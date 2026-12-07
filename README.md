@@ -1,8 +1,31 @@
 # CYBER BLAZE
 
+![Kestrel, Cinder, Oryx and Nettle in front of the Hearth Core](docs/media/wallpaper.jpg)
+
 A 1 to 4 player co-op side-view action tower defense game for the browser.
 Four combat androids defend the Hearth Core against the machine armies of the Kiln, fighting in the lanes themselves and raising turrets on build sockets.
-It plays offline with up to four players on one screen, or online through a room code.
+It plays offline with up to four players on one screen, or online in a room one player hosts.
+
+Play it at [cb.sainytk.com](https://cb.sainytk.com).
+
+<table>
+  <tr>
+    <td><img src="docs/media/deepwell-cinder.png" alt="Cinder fights a squad in Deepwell Seven while a thunder chain arcs through it"></td>
+    <td><img src="docs/media/meridian-kestrel.png" alt="Kestrel slashes near a wrecked car in Meridian Sink as raiders march along the girder above"></td>
+  </tr>
+  <tr>
+    <td align="center">Deepwell Seven</td>
+    <td align="center">Meridian Sink</td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/verdigris-nettle.png" alt="Nettle holds the lane in Verdigris Works next to a Pulse Gun"></td>
+    <td><img src="docs/media/coop-game.png" alt="An online room with two players, seen from the guest's screen"></td>
+  </tr>
+  <tr>
+    <td align="center">Verdigris Works</td>
+    <td align="center">Online co-op</td>
+  </tr>
+</table>
 
 ## Requirements
 
@@ -15,19 +38,10 @@ npm install
 npm run dev
 ```
 
-`npm run dev` starts the game server on port 8787 and the Vite client on port 5173.
 Open http://localhost:5173.
 
-For a production build:
-
-```
-npm run build
-npm start
-```
-
-`npm start` serves the built client and the WebSocket server together on port 8787.
-Set `CYBER_BLAZE_PORT` to change the port.
-Set `CYBER_BLAZE_LAG_MS` to add artificial latency in each direction when testing netcode.
+`npm run build` writes a static site to `dist/`, and `npm run preview` serves it.
+The game needs no server of its own, so `dist/` can go on any static host.
 
 ## Playing
 
@@ -35,6 +49,7 @@ Offline: choose PLAY, pick a hero and ready up.
 More players join the lobby by pressing a button on a second keyboard scheme or a gamepad.
 
 Online: one player chooses CREATE ROOM and shares the five letter code or the link.
+That player's browser tab hosts the room.
 Others choose JOIN ROOM, or open the link.
 A device that joins online can carry more than one local player, up to four players in the room.
 
@@ -89,22 +104,22 @@ The rank pays skill points for hero upgrades, and each player picks a fire, ice 
 
 ## Project layout
 
-| Path         | Contents                                                                                                              |
-| ------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `shared/`    | Simulation, room logic, stage data, constants and the network codec. Runs unchanged in the browser and on the server. |
-| `client/`    | Vite client: WebGL2 renderer, game view, session and prediction, input, audio and the Preact UI.                      |
-| `server/`    | Node server: WebSocket rooms on a fixed 60 tick loop, plus static file serving for the built client.                  |
-| `tools/art/` | The art pipeline that turns generated sheets into sprite atlases with normal and emissive maps.                       |
-| `art/raw/`   | The generated source images.                                                                                          |
-| `.agents/`   | Briefs for the agents that produce art.                                                                               |
+| Path         | Contents                                                                                                       |
+| ------------ | -------------------------------------------------------------------------------------------------------------- |
+| `shared/`    | Simulation, room logic, stage data, constants and the network codec.                                           |
+| `client/`    | Vite client: WebGL2 renderer, game view, room hosting, session and prediction, input, audio and the Preact UI. |
+| `tools/art/` | The art pipeline that turns generated sheets into sprite atlases with normal and emissive maps.                |
+| `art/raw/`   | The generated source images.                                                                                   |
+| `.agents/`   | Briefs for the agents that produce art.                                                                        |
+| `docs/media` | Wallpaper and screenshots for this file.                                                                       |
 
 ## Commands
 
 | Command                        | Purpose                                                     |
 | ------------------------------ | ----------------------------------------------------------- |
-| `npm run dev`                  | Server and client in watch mode                             |
-| `npm run build`                | Production client and server bundle in `dist/`              |
-| `npm start`                    | Run the production server                                   |
+| `npm run dev`                  | Vite dev server with hot reload                             |
+| `npm run build`                | Static production build in `dist/`                          |
+| `npm run preview`              | Serve the production build locally                          |
 | `npm run typecheck`            | Type-check every package                                    |
 | `npm run lint`                 | Biome lint and format check                                 |
 | `npm run format`               | Apply Biome formatting and safe fixes                       |
@@ -113,9 +128,21 @@ The rank pays skill points for hero upgrades, and each player picks a fire, ice 
 
 ## How online play works
 
-The server owns the simulation and steps it at 60 ticks per second.
-Clients send their input every tick and receive a binary snapshot 30 times per second.
+The player who creates a room hosts it in their own browser tab.
+The host's tab runs the authoritative simulation at 60 ticks per second, the same room code that offline play runs.
+Guests connect to the host over WebRTC through [PeerJS](https://peerjs.com), whose free public broker only introduces the players.
+After that, game traffic flows directly between the browsers, so the game is a static site with no game server.
+
+Each guest opens two data channels to the host.
+A reliable channel carries lobby actions, room state, pings and the join handshake.
+An unreliable, ordered channel carries input frames from the guest and binary snapshots from the host 30 times per second, so a lost packet never stalls newer ones.
 Each client predicts its own heroes with the same simulation code and replays unacknowledged input on every snapshot, with a decaying visual offset so corrections never snap.
 Other heroes, enemies and projectiles are interpolated about 100 ms behind the newest snapshot.
-A disconnected player's hero is driven by a simple AI until that player reconnects with the same browser tab session.
-Offline play runs the same room code in the page through a loopback transport, so both modes share one code path.
+
+A guest whose connection drops reconnects to the same seat, and a reload in the same tab does too.
+While a guest is away, a simple AI drives their hero.
+When the host's tab goes to the background, a worker timer keeps the room ticking, so the others keep playing.
+When the host leaves or closes the tab, the room closes for everyone.
+Offline play runs the same room code in the page through a loopback transport.
+
+Known limits: the public PeerJS broker can be slow or down, and two players behind strict NATs may only connect through PeerJS's TURN relay.

@@ -125,6 +125,10 @@
   white-space: nowrap;
 }
 
+.cb-ui:not([data-layout="portrait"]) .core-status-meta {
+  flex-wrap: nowrap;
+}
+
 .core-status-next {
   color: var(--color-cyan);
 }

@@ -46,8 +46,6 @@ export interface RoomHost {
 export interface RoomOptions {
   code: string;
   seed: number;
-  snapshotIntervalTicks: number;
-  jitterBufferFrames: number;
 }
 
 interface SlotInput {
@@ -61,12 +59,12 @@ interface SlotInput {
 interface ClientRecord {
   connected: boolean;
   disconnectedTicks: number;
+  jitterBufferFrames: number;
 }
 
 export class GameRoom {
   readonly state: RoomState;
   private readonly host: RoomHost;
-  private readonly options: RoomOptions;
   private readonly clients = new Map<string, ClientRecord>();
   private readonly inputs: SlotInput[];
   private readonly pendingJoin = new Set<number>();
@@ -75,7 +73,6 @@ export class GameRoom {
   private seedCursor: number;
 
   constructor(options: RoomOptions, host: RoomHost) {
-    this.options = options;
     this.host = host;
     this.seedCursor = options.seed;
     this.inputs = Array.from({ length: MAX_PLAYERS }, () => ({
@@ -116,7 +113,11 @@ export class GameRoom {
     return this.clients.has(clientId);
   }
 
-  addClient(clientId: string, players: LocalPlayerInfo[]): RoomErrorCode | null {
+  addClient(
+    clientId: string,
+    players: LocalPlayerInfo[],
+    jitterBufferFrames: number,
+  ): RoomErrorCode | null {
     if (this.clients.has(clientId)) {
       this.setClientConnected(clientId, true);
       return null;
@@ -126,7 +127,7 @@ export class GameRoom {
     if (free < wanted) {
       return 'roomFull';
     }
-    this.clients.set(clientId, { connected: true, disconnectedTicks: 0 });
+    this.clients.set(clientId, { connected: true, disconnectedTicks: 0, jitterBufferFrames });
     if (this.state.hostClientId === '') {
       this.state.hostClientId = clientId;
     }
@@ -210,7 +211,7 @@ export class GameRoom {
       case 'setName': {
         const seat = findSeat(this.state, clientId, message.localIndex);
         if (seat) {
-          seat.name = sanitizeName(message.name, seat.name);
+          seat.name = sanitizeName(message.name, seat.slot);
         }
         break;
       }
@@ -279,7 +280,6 @@ export class GameRoom {
         this.removeClient(clientId);
         break;
       }
-      case 'createRoom':
       case 'joinRoom':
       case 'ping':
         return null;
@@ -309,7 +309,7 @@ export class GameRoom {
     seat.occupied = true;
     seat.clientId = clientId;
     seat.localIndex = localIndex;
-    seat.name = sanitizeName(name, `PLAYER ${seat.slot + 1}`);
+    seat.name = sanitizeName(name, seat.slot);
     seat.connected = true;
     seat.ready = false;
     seat.heroId = null;
@@ -413,16 +413,18 @@ export class GameRoom {
 
   private consumeInput(world: World, seat: SeatState): number {
     const input = this.inputs[seat.slot];
-    if (!seat.connected || seat.clientId === '') {
+    const client = this.clients.get(seat.clientId);
+    if (!seat.connected || !client) {
       return botButtons(world, seat.slot);
     }
+    const jitterBufferFrames = client.jitterBufferFrames;
     while (input.queue.length > INPUT_QUEUE_LIMIT) {
       const dropped = input.queue.shift();
       if (dropped) {
         input.ack = dropped.seq;
       }
     }
-    if (input.buffering && input.queue.length >= this.options.jitterBufferFrames) {
+    if (input.buffering && input.queue.length >= jitterBufferFrames) {
       input.buffering = false;
     }
     if (input.buffering) {
@@ -430,7 +432,7 @@ export class GameRoom {
     }
     const frame = input.queue.shift();
     if (!frame) {
-      input.buffering = this.options.jitterBufferFrames > 0;
+      input.buffering = jitterBufferFrames > 0;
       return input.buttons;
     }
     input.buttons = frame.buttons;
@@ -465,24 +467,16 @@ export class GameRoom {
       buttons,
       this.inputs.map((input) => input.viewTick),
     );
-    if (world.tick % this.options.snapshotIntervalTicks === 0) {
-      this.host.sendSnapshot(
-        captureSnapshot(
-          world,
-          this.inputs.map((input) => input.ack),
-        ),
-      );
-    }
+    this.host.sendSnapshot(
+      captureSnapshot(
+        world,
+        this.inputs.map((input) => input.ack),
+      ),
+    );
     const outcome = matchOutcome(world);
     if (outcome === 'cleared') {
       this.finishStage(world);
     } else if (outcome === 'failed') {
-      this.host.sendSnapshot(
-        captureSnapshot(
-          world,
-          this.inputs.map((input) => input.ack),
-        ),
-      );
       this.state.phase = 'failed';
       this.world = null;
       this.afterMatch();
@@ -490,12 +484,6 @@ export class GameRoom {
   }
 
   private finishStage(world: World): void {
-    this.host.sendSnapshot(
-      captureSnapshot(
-        world,
-        this.inputs.map((input) => input.ack),
-      ),
-    );
     const result: RankResult = computeRank(world);
     this.state.lastResult = result;
     this.state.campaignResults = this.state.campaignResults.map((existing, index) =>

@@ -38,8 +38,7 @@ export interface LocalPlayerInfo {
 }
 
 export type ClientMessage =
-  | { type: 'createRoom'; players: LocalPlayerInfo[]; sessionToken: string }
-  | { type: 'joinRoom'; code: string; players: LocalPlayerInfo[]; sessionToken: string }
+  | { type: 'joinRoom'; players: LocalPlayerInfo[]; sessionToken: string; version: number }
   | { type: 'leaveRoom' }
   | { type: 'addLocalPlayer'; name: string }
   | { type: 'removeLocalPlayer'; localIndex: number }
@@ -57,9 +56,15 @@ export type ServerMessage =
   | { type: 'roomState'; room: RoomState }
   | { type: 'roomClosed'; reason: string }
   | { type: 'error'; code: RoomErrorCode; message: string }
-  | { type: 'pong'; clientTime: number; serverTick: number };
+  | { type: 'pong'; clientTime: number };
 
-export type RoomErrorCode = 'roomNotFound' | 'roomFull' | 'badRequest' | 'heroTaken' | 'notHost';
+export type RoomErrorCode =
+  | 'roomNotFound'
+  | 'roomFull'
+  | 'badRequest'
+  | 'heroTaken'
+  | 'notHost'
+  | 'versionMismatch';
 
 export const BINARY_TAG = {
   input: 1,
