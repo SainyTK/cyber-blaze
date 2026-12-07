@@ -1,0 +1,13 @@
+.ready-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 3);
+  min-height: var(--control-height);
+  color: var(--color-text-faint);
+  white-space: nowrap;
+}
+
+.ready-status-lit {
+  color: var(--color-green);
+}

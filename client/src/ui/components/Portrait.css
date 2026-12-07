@@ -1,0 +1,36 @@
+.portrait {
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--portrait-frame) + var(--u) * 2);
+  height: calc(var(--portrait-frame) + var(--u) * 2);
+  border: var(--u) solid var(--player-color, var(--color-steel-500));
+  background: var(--color-steel-800);
+  overflow: hidden;
+}
+
+.portrait img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--portrait-art);
+  height: var(--portrait-art);
+  max-width: none;
+  margin-left: calc(var(--portrait-art) / -2);
+}
+
+.portrait-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--color-steel-800) 0 var(--u),
+    var(--color-steel-700) var(--u) calc(var(--u) * 2)
+  );
+  color: var(--player-color, var(--color-steel-300));
+  font-size: calc(var(--portrait-frame) * 0.6);
+  line-height: 1;
+}

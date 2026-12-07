@@ -1,0 +1,110 @@
+.seat-card {
+  gap: calc(var(--u) * 3);
+}
+
+.seat-card-ready {
+  --panel-fill: #0e1d22;
+}
+
+.seat-card-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  min-height: calc(var(--u) * 10);
+}
+
+.seat-card-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.cb-ui .seat-card-drop {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 11);
+  height: calc(var(--u) * 11);
+  color: var(--color-text-faint);
+  pointer-events: auto;
+}
+
+.seat-card-drop[data-nav-focused] {
+  color: var(--color-crimson);
+}
+
+@media (hover: hover) {
+  .seat-card-drop:hover {
+    color: var(--color-crimson);
+  }
+}
+
+.seat-card-hero {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+}
+
+.seat-card-identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--u);
+  min-width: 0;
+}
+
+.seat-card-hero-name {
+  color: var(--player-color);
+  font-size: calc(var(--u) * 12);
+  line-height: calc(var(--u) * 12);
+}
+
+.seat-card-role {
+  color: var(--color-text-dim);
+  white-space: nowrap;
+}
+
+.seat-card-prompt {
+  color: var(--color-cyan);
+  animation: seat-card-prompt-blink 800ms steps(1) infinite;
+}
+
+@keyframes seat-card-prompt-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.seat-card-controls {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 3);
+  margin-top: auto;
+}
+
+.seat-card-controls .ready-toggle,
+.seat-card-controls .ready-status {
+  flex: 1;
+  min-width: calc(var(--u) * 46);
+  padding: 0 calc(var(--u) * 3);
+}
+
+.cb-ui[data-layout="portrait"] .seat-card-remote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.cb-ui[data-layout="portrait"] .seat-card-remote .seat-card-head {
+  grid-column: 1 / -1;
+}
+
+.cb-ui[data-layout="portrait"] .seat-card-remote .seat-card-controls {
+  align-self: end;
+  margin-top: 0;
+}

@@ -1,0 +1,103 @@
+.announcement-card {
+  position: absolute;
+  top: 36%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 4) calc(var(--u) * 6);
+  background: var(--announce-band, none);
+  text-align: center;
+  transform: translateY(-50%);
+  animation: announcement-card-in 240ms steps(4) both;
+}
+
+.announcement-timed .announcement-card {
+  animation:
+    announcement-card-in 240ms steps(4) both,
+    announcement-card-out 200ms steps(4) calc(var(--announce-seconds) * 1s - 200ms) forwards;
+}
+
+@keyframes announcement-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(2.4);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+@keyframes announcement-card-out {
+  to {
+    opacity: 0;
+    transform: translateY(-50%) scaleY(0);
+  }
+}
+
+.announcement-rule {
+  display: none;
+  width: min(calc(var(--u) * 200), 80%);
+  height: calc(var(--u) * 2);
+  background: var(--announce-rule);
+  animation: announcement-rule-grow 400ms steps(8) 160ms both;
+}
+
+.announcement-stageIntro .announcement-rule,
+.announcement-bossName .announcement-rule,
+.announcement-stageClear .announcement-rule,
+.announcement-coreDown .announcement-rule {
+  display: block;
+}
+
+.announcement-stageClear .announcement-rule {
+  height: calc(var(--u) * 4);
+}
+
+@keyframes announcement-rule-grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.announcement-title {
+  color: var(--announce-color);
+  font-size: calc(var(--announce-size) * var(--announce-scale, 1));
+  font-weight: 900;
+  line-height: 1;
+  text-shadow:
+    calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--color-void),
+    calc(var(--u) * -1) calc(var(--u) * -1) 0 var(--color-void),
+    var(--u) calc(var(--u) * -1) 0 var(--color-void),
+    calc(var(--u) * -1) var(--u) 0 var(--color-void);
+}
+
+.announcement-wave .announcement-title,
+.announcement-phase .announcement-title {
+  transform: skewX(-8deg);
+}
+
+.announcement-subtitle {
+  color: var(--color-text);
+  text-shadow:
+    var(--u) var(--u) 0 var(--color-void),
+    calc(var(--u) * -1) var(--u) 0 var(--color-void),
+    var(--u) calc(var(--u) * -1) 0 var(--color-void),
+    calc(var(--u) * -1) calc(var(--u) * -1) 0 var(--color-void);
+}
+
+.announcement-count {
+  color: #ffffff;
+  font-size: calc(var(--u) * 30 * var(--announce-scale, 1));
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--color-void);
+}

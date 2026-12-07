@@ -1,0 +1,16 @@
+.seat-link {
+  display: block;
+  flex: none;
+  color: var(--color-green);
+}
+
+.seat-link-lost {
+  color: var(--color-crimson);
+  animation: seat-link-blink 600ms steps(1) infinite;
+}
+
+@keyframes seat-link-blink {
+  50% {
+    opacity: 0.25;
+  }
+}

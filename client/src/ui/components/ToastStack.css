@@ -1,0 +1,48 @@
+.cb-ui .toast-stack {
+  position: absolute;
+  bottom: calc(var(--u) * 26 + var(--safe-bottom));
+  left: 50%;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  width: max-content;
+  max-width: calc(100% - var(--u) * 12);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.cb-ui[data-screen="game"] .toast-stack {
+  top: calc(var(--game-top) + var(--safe-top) + var(--u) * 34);
+  bottom: auto;
+}
+
+.cb-ui[data-screen="game"][data-layout="portrait"] .toast-stack {
+  top: calc(var(--game-top) + var(--game-height) + var(--u) * 6);
+  max-width: calc(100% - var(--u) * 70);
+}
+
+.toast {
+  padding: calc(var(--u) * 2) calc(var(--u) * 5);
+  background: rgb(8 12 21 / 92%);
+  box-shadow: inset 0 0 0 var(--u) var(--color-steel-400);
+  color: var(--color-text);
+  text-align: center;
+  animation: toast-in 160ms steps(4) both;
+}
+
+.toast-warn {
+  box-shadow: inset 0 0 0 var(--u) var(--color-crimson);
+  color: var(--color-crimson);
+}
+
+@keyframes toast-in {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

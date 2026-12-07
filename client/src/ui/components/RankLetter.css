@@ -1,0 +1,77 @@
+.rank-letter {
+  --rank-letter-size: var(--rank-size, calc(var(--u) * 20));
+  --rank-color: var(--color-text);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--rank-letter-size);
+  height: var(--rank-letter-size);
+  color: var(--rank-color);
+  font-size: var(--rank-letter-size);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: calc(var(--rank-letter-size) * 0.06) calc(var(--rank-letter-size) * 0.06) 0
+    var(--color-void);
+}
+
+.rank-letter-S {
+  --rank-color: var(--color-gold);
+}
+
+.rank-letter-A {
+  --rank-color: var(--color-cyan);
+}
+
+.rank-letter-B {
+  --rank-color: var(--color-green);
+}
+
+.rank-letter-C {
+  --rank-color: var(--color-steel-300);
+}
+
+.rank-letter-D {
+  --rank-color: var(--color-crimson);
+}
+
+.rank-letter-stamped {
+  animation:
+    rank-letter-stamp 280ms steps(4) var(--rank-delay, 0ms) both,
+    rank-letter-shake 320ms steps(6) calc(var(--rank-delay, 0ms) + 280ms);
+}
+
+@keyframes rank-letter-stamp {
+  from {
+    opacity: 0;
+    transform: scale(4);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rank-letter-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  20% {
+    transform: translate(calc(var(--u) * -3), calc(var(--u) * 2));
+  }
+
+  40% {
+    transform: translate(calc(var(--u) * 3), calc(var(--u) * -2));
+  }
+
+  60% {
+    transform: translate(calc(var(--u) * -2), calc(var(--u) * -1));
+  }
+
+  80% {
+    transform: translate(calc(var(--u) * 1), calc(var(--u) * 1));
+  }
+}

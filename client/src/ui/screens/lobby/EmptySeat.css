@@ -1,0 +1,34 @@
+.empty-seat {
+  --panel-edge: var(--color-steel-700);
+  --panel-fill: var(--color-ink);
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 3);
+  min-height: calc(var(--u) * 24);
+  text-align: center;
+}
+
+.empty-seat-tag {
+  color: var(--color-text-faint);
+}
+
+.cb-ui .empty-seat-text {
+  color: var(--color-text-faint);
+  animation: empty-seat-blink 1600ms steps(1) infinite;
+}
+
+.cb-ui .empty-seat-join {
+  pointer-events: auto;
+}
+
+@keyframes empty-seat-blink {
+  50% {
+    color: var(--color-steel-400);
+  }
+}
+
+.cb-ui[data-layout="portrait"] .empty-seat {
+  flex-direction: row;
+  justify-content: flex-start;
+  min-height: calc(var(--u) * 18);
+}

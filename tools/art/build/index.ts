@@ -1,0 +1,1 @@
+export { buildArt } from './run';

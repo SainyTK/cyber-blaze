@@ -1,0 +1,69 @@
+.menu-button {
+  --button-edge: var(--color-steel-500);
+  --button-fill: var(--color-steel-800);
+  --button-text: var(--color-text);
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0 calc(var(--u) * 6);
+  background: var(--button-edge);
+  clip-path: var(--clip-notch);
+  color: var(--button-text);
+  white-space: nowrap;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.menu-button::before {
+  content: "";
+  position: absolute;
+  inset: var(--u);
+  z-index: -1;
+  background: var(--button-fill);
+  clip-path: var(--clip-notch-inner);
+}
+
+.menu-button-danger {
+  --button-edge: var(--color-crimson-dim);
+  --button-text: var(--color-crimson);
+}
+
+.menu-button-gold {
+  --button-edge: var(--color-gold-dim);
+  --button-text: var(--color-gold);
+}
+
+.menu-button[aria-pressed="true"] {
+  --button-edge: var(--button-active, var(--color-gold));
+  --button-fill: var(--color-steel-700);
+  --button-text: var(--button-active, var(--color-gold));
+}
+
+.menu-button[data-nav-focused] {
+  --button-edge: var(--player-color, var(--color-cyan));
+  --button-fill: var(--color-steel-700);
+  --button-text: #ffffff;
+}
+
+@media (hover: hover) {
+  .menu-button:hover {
+    --button-edge: var(--player-color, var(--color-cyan));
+    --button-fill: var(--color-steel-700);
+    --button-text: #ffffff;
+  }
+}
+
+.menu-button:active {
+  --button-fill: var(--color-steel-600);
+}
+
+.menu-button[aria-disabled="true"] {
+  --button-edge: var(--color-steel-700);
+  --button-fill: var(--color-steel-900);
+  --button-text: var(--color-text-faint);
+}

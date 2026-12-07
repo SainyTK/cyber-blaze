@@ -1,0 +1,55 @@
+.loadout-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 170);
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-items: start;
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.loadout-side {
+  display: flex;
+  flex-direction: column;
+  order: 1;
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+}
+
+.loadout-remotes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 2);
+}
+
+.loadout-body[data-crowded="yes"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.loadout-body[data-crowded="yes"] .loadout-side {
+  order: 0;
+}
+
+.loadout-seats {
+  display: grid;
+  grid-template-columns: repeat(var(--seat-count), minmax(0, 1fr));
+  align-items: stretch;
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+}
+
+.cb-ui[data-layout="portrait"] .loadout-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cb-ui[data-layout="portrait"] .loadout-body .loadout-side {
+  order: 0;
+}
+
+.cb-ui[data-layout="portrait"] .loadout-seats {
+  grid-template-columns: minmax(0, 1fr);
+}

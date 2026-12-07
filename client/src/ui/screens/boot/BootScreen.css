@@ -1,0 +1,74 @@
+.boot-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 8);
+  background: var(--color-void);
+  pointer-events: auto;
+}
+
+.cb-ui[data-layout="portrait"] .boot-screen .logotype,
+.cb-ui[data-layout="short"] .boot-screen .logotype {
+  --logo-size: calc(var(--u) * 26);
+}
+
+.boot-status {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--u) * 3);
+  width: min(100%, calc(var(--u) * 140));
+  height: calc(var(--u) * 20);
+}
+
+.boot-bar {
+  height: calc(var(--u) * 6);
+  padding: var(--u);
+  background: var(--color-steel-900);
+  box-shadow: 0 0 0 var(--u) var(--color-steel-500);
+}
+
+.boot-bar-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-cyan) 0 calc(var(--u) * 3),
+    transparent calc(var(--u) * 3) calc(var(--u) * 4)
+  );
+  transition: width 160ms steps(4);
+}
+
+.boot-label {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--u) * 4);
+  color: var(--color-text-dim);
+}
+
+.boot-status-failed .boot-bar {
+  box-shadow: 0 0 0 var(--u) var(--color-crimson);
+}
+
+.boot-status-failed .boot-bar-fill {
+  background: var(--color-crimson-dim);
+}
+
+.boot-status-failed .boot-label {
+  color: var(--color-crimson);
+}
+
+.boot-prompt {
+  color: var(--color-cyan);
+  text-align: center;
+  animation: boot-prompt-pulse 900ms steps(1) infinite;
+}
+
+@keyframes boot-prompt-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}

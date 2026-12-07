@@ -1,0 +1,37 @@
+.hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+}
+
+.hero-info-blurb {
+  color: var(--color-text-dim);
+}
+
+.hero-info-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--u) * 96), 1fr));
+  gap: calc(var(--u) * 3) calc(var(--u) * 4);
+}
+
+.hero-info-skill dt {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  color: var(--player-color, var(--color-text));
+}
+
+.hero-info-numeral {
+  flex: none;
+  min-width: calc(var(--u) * 10);
+  padding: 0 calc(var(--u) * 2);
+  background: var(--player-color, var(--color-steel-300));
+  color: var(--color-void);
+  text-align: center;
+}
+
+.hero-info-skill dd {
+  margin-top: var(--u);
+  color: var(--color-text-dim);
+}

@@ -1,0 +1,98 @@
+.screen-frame {
+  --frame-pad: calc(var(--u) * 6);
+  --frame-accent: var(--color-steel-600);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--frame-pad) + var(--safe-top)) calc(var(--frame-pad) + var(--safe-right))
+    calc(var(--frame-pad) + var(--safe-bottom)) calc(var(--frame-pad) + var(--safe-left));
+  background-color: var(--color-void);
+  background-image:
+    linear-gradient(rgb(26 42 65 / 28%) var(--u), transparent var(--u)),
+    linear-gradient(90deg, rgb(26 42 65 / 28%) var(--u), transparent var(--u));
+  background-size: calc(var(--u) * 16) calc(var(--u) * 16);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.cb-ui[data-layout="short"] .screen-frame,
+.cb-ui[data-layout="portrait"] .screen-frame {
+  --frame-pad: calc(var(--u) * 4);
+  gap: calc(var(--u) * 3);
+}
+
+.screen-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  min-height: calc(var(--u) * 16);
+  padding-bottom: calc(var(--u) * 3);
+  border-bottom: var(--u) solid var(--frame-accent);
+}
+
+.screen-header::before {
+  content: "";
+  flex: none;
+  width: calc(var(--u) * 9);
+  height: calc(var(--u) * 12);
+  background: var(--hazard-stripes);
+}
+
+.screen-title {
+  flex: none;
+  font-size: var(--text-title);
+  line-height: var(--text-title);
+  white-space: nowrap;
+}
+
+.screen-aside {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(var(--u) * 4);
+  min-width: 0;
+}
+
+.screen-body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.screen-footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  min-height: var(--control-height);
+}
+
+.cb-ui[data-layout="short"] .screen-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: 0;
+}
+
+.cb-ui[data-layout="short"] .screen-body {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+.cb-ui[data-layout="short"] .screen-footer {
+  grid-row: 1;
+  grid-column: 2;
+  flex-direction: row-reverse;
+  padding-bottom: calc(var(--u) * 3);
+  padding-left: calc(var(--u) * 4);
+  border-bottom: var(--u) solid var(--frame-accent);
+}
+
+.cb-ui[data-layout="short"] .screen-footer .all-ready {
+  margin-left: 0;
+}

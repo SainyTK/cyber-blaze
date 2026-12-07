@@ -1,0 +1,45 @@
+.lobby-side {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+  min-height: 0;
+}
+
+.lobby-side .panel {
+  overflow: hidden;
+}
+
+.cb-ui[data-roomy="yes"] .lobby-side {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cb-ui[data-layout="short"] .lobby-side,
+.cb-ui[data-layout="portrait"] .lobby-side {
+  display: flex;
+  flex-direction: column;
+}
+
+.cb-ui[data-layout="short"] .lobby-side .panel {
+  flex: 1;
+}
+
+.cb-ui[data-layout="portrait"] .lobby-side {
+  flex: none;
+}
+
+.lobby-tabs {
+  display: flex;
+  flex: none;
+  gap: calc(var(--u) * 2);
+}
+
+.lobby-tabs .menu-button {
+  flex: 1;
+  min-height: calc(var(--u) * 14);
+}
+
+.cb-ui[data-layout="short"] .lobby-side .panel {
+  overflow-y: auto;
+  touch-action: pan-y;
+}

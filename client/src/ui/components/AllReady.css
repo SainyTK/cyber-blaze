@@ -1,0 +1,14 @@
+.all-ready {
+  margin-left: auto;
+  color: var(--color-gold);
+  font-size: calc(var(--u) * 12);
+  line-height: calc(var(--u) * 12);
+  white-space: nowrap;
+  animation: all-ready-flash 400ms steps(1) infinite;
+}
+
+@keyframes all-ready-flash {
+  50% {
+    color: #ffffff;
+  }
+}

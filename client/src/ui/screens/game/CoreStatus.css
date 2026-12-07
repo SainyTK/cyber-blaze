@@ -1,0 +1,130 @@
+.core-status {
+  position: absolute;
+  top: calc(var(--u) * 3 + var(--safe-top));
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  width: calc(var(--u) * 150);
+  max-width: calc(100% - var(--u) * 216);
+  transform: translateX(-50%);
+}
+
+.cb-ui[data-layout="portrait"] .core-status {
+  width: auto;
+  max-width: none;
+  right: calc(var(--u) * 68);
+  left: calc(var(--u) * 68);
+  transform: none;
+}
+
+.core-status-row {
+  --core-color: color-mix(in srgb, var(--color-gold) var(--core-gold, 100%), var(--color-crimson));
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  width: 100%;
+  color: var(--core-color);
+}
+
+.core-status-hit-odd {
+  animation: core-status-shake-odd 280ms steps(6);
+}
+
+.core-status-hit-even {
+  animation: core-status-shake-even 280ms steps(6);
+}
+
+@keyframes core-status-shake-odd {
+  20% {
+    transform: translate(calc(var(--u) * -2), var(--u));
+  }
+
+  40% {
+    transform: translate(calc(var(--u) * 2), calc(var(--u) * -1));
+  }
+
+  60% {
+    transform: translate(calc(var(--u) * -1), calc(var(--u) * -1));
+  }
+
+  80% {
+    transform: translate(var(--u), var(--u));
+  }
+}
+
+@keyframes core-status-shake-even {
+  20% {
+    transform: translate(calc(var(--u) * 2), var(--u));
+  }
+
+  40% {
+    transform: translate(calc(var(--u) * -2), calc(var(--u) * -1));
+  }
+
+  60% {
+    transform: translate(var(--u), calc(var(--u) * -1));
+  }
+
+  80% {
+    transform: translate(calc(var(--u) * -1), var(--u));
+  }
+}
+
+.core-status-glyph {
+  flex: none;
+}
+
+.core-status-bar {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--u) * 8);
+  border: var(--u) solid var(--color-void);
+  background: var(--color-steel-700);
+  box-shadow: 0 0 0 var(--u) var(--core-color);
+}
+
+.core-status-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--core-color);
+  box-shadow: inset 0 calc(var(--u) * -2) 0 rgb(5 7 13 / 30%);
+  transition: width 300ms linear;
+}
+
+.core-status-crack {
+  position: absolute;
+  top: 0;
+  color: var(--color-void);
+}
+
+.core-status-crack-0 {
+  left: 68%;
+}
+
+.core-status-crack-1 {
+  left: 38%;
+}
+
+.core-status-crack-2 {
+  left: 14%;
+}
+
+.core-status-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--u) calc(var(--u) * 6);
+  padding: var(--u) calc(var(--u) * 3);
+  background: rgb(8 12 21 / 82%);
+  white-space: nowrap;
+}
+
+.core-status-next {
+  color: var(--color-cyan);
+}

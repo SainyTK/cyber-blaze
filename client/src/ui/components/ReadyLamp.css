@@ -1,0 +1,14 @@
+.ready-lamp {
+  display: block;
+  flex: none;
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 6);
+  border: var(--u) solid var(--color-steel-400);
+  background: var(--color-steel-900);
+}
+
+.ready-lamp-lit {
+  border-color: var(--color-green);
+  background: var(--color-green);
+  box-shadow: inset 0 0 0 var(--u) var(--color-steel-900);
+}

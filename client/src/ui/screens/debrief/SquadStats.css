@@ -1,0 +1,25 @@
+.squad-stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.squad-stats-table th,
+.squad-stats-table td {
+  height: calc(var(--u) * 11);
+  padding: 0 calc(var(--u) * 2);
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.squad-stats-table th[scope="row"] {
+  width: calc(var(--u) * 52);
+  padding-left: 0;
+  color: var(--color-text-dim);
+  text-align: left;
+}
+
+.squad-stats-table tbody tr:nth-child(odd) {
+  background: var(--color-steel-800);
+}

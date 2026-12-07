@@ -1,0 +1,50 @@
+.hero-picker {
+  display: flex;
+  flex: none;
+  gap: var(--u);
+}
+
+.cb-ui .hero-picker-option {
+  position: relative;
+  display: block;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.hero-picker-option .portrait {
+  --player-color: var(--option-color);
+}
+
+.hero-picker-option::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(5 7 13 / 55%);
+}
+
+.hero-picker-option[data-nav-focused]::after {
+  background: none;
+}
+
+@media (hover: hover) {
+  .hero-picker-option:hover::after {
+    background: none;
+  }
+}
+
+.hero-picker-option[aria-pressed="true"]::after {
+  background: none;
+  box-shadow: inset 0 0 0 var(--u) #ffffff;
+}
+
+.hero-picker-option:has(.hero-picker-lock)::after {
+  background: rgb(5 7 13 / 80%);
+}
+
+.hero-picker-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: auto;
+  color: var(--color-text-dim);
+}

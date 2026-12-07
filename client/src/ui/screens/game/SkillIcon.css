@@ -1,0 +1,43 @@
+.skill-icon {
+  --skill-color: var(--player-color, var(--color-cyan));
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 10);
+  border: var(--u) solid var(--color-void);
+  background: var(--color-steel-700);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.skill-icon-fill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--color-steel-400);
+}
+
+.skill-icon-numeral {
+  position: relative;
+  line-height: calc(var(--u) * 8);
+}
+
+.skill-icon-charged .skill-icon-fill {
+  background: var(--skill-color);
+}
+
+.skill-icon-charged {
+  color: var(--color-void);
+}
+
+.skill-icon-unaffordable {
+  color: var(--color-text-faint);
+}
+
+.skill-icon-unaffordable .skill-icon-fill {
+  background: var(--color-steel-600);
+}

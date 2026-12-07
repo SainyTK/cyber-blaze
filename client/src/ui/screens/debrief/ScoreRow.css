@@ -1,0 +1,79 @@
+@property --score-count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--u) calc(var(--u) * 4);
+}
+
+.score-row + .score-row {
+  margin-top: calc(var(--u) * 4);
+}
+
+.score-row-label {
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.score-row-score {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+.score-row-count::before {
+  content: counter(score-count);
+  counter-reset: score-count var(--score-count);
+  animation: score-row-count 500ms steps(10) var(--score-delay) both;
+}
+
+@keyframes score-row-count {
+  from {
+    --score-count: 0;
+  }
+
+  to {
+    --score-count: var(--score-target);
+  }
+}
+
+.score-row-weight {
+  color: var(--color-text-faint);
+}
+
+.score-row-bar {
+  height: calc(var(--u) * 4);
+  background: var(--color-steel-700);
+}
+
+.score-row-fill {
+  display: block;
+  width: var(--score-fraction);
+  height: 100%;
+  background: var(--color-gold);
+  animation: score-row-fill 500ms steps(10) var(--score-delay) both;
+}
+
+@keyframes score-row-fill {
+  from {
+    width: 0;
+  }
+}
+
+.score-row-raw {
+  color: var(--color-text-dim);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rank-step-settled .score-row-count::before,
+.rank-step-settled .score-row-fill {
+  animation-duration: 1ms;
+  animation-delay: 0ms;
+}

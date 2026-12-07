@@ -1,0 +1,87 @@
+.failed-screen {
+  --failed-pad: calc(var(--u) * 8);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--failed-pad) + var(--safe-top)) calc(var(--failed-pad) + var(--safe-right))
+    calc(var(--failed-pad) + var(--safe-bottom)) calc(var(--failed-pad) + var(--safe-left));
+  background: var(--color-cold-deep);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 calc(var(--u) * 3),
+    rgb(5 7 13 / 45%) calc(var(--u) * 3) calc(var(--u) * 4)
+  );
+  pointer-events: auto;
+}
+
+.cb-ui .failed-title {
+  color: #d9ecff;
+  font-size: calc(var(--u) * 44);
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  text-shadow: calc(var(--u) * 3) calc(var(--u) * 3) 0 var(--color-void);
+  animation: failed-title-drop 400ms steps(5) both;
+}
+
+@keyframes failed-title-drop {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--u) * -20));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cb-ui[data-layout="short"] .failed-screen {
+  gap: calc(var(--u) * 5);
+}
+
+.cb-ui[data-layout="short"] .failed-title,
+.cb-ui[data-layout="portrait"] .failed-title {
+  font-size: calc(var(--u) * 30);
+}
+
+.failed-seats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, calc(var(--u) * 150)));
+  gap: calc(var(--u) * 3);
+  justify-content: center;
+  width: 100%;
+}
+
+.cb-ui[data-layout="portrait"] .failed-seats {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.failed-seat {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+  padding: calc(var(--u) * 2) calc(var(--u) * 3);
+  background: rgb(5 7 13 / 70%);
+  box-shadow: inset 0 0 0 var(--u) var(--color-cold);
+}
+
+.failed-seat-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.failed-footer {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  width: min(100%, calc(var(--u) * 303));
+  min-height: var(--control-height);
+}

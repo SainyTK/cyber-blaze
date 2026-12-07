@@ -1,0 +1,12 @@
+.upgrade-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(var(--u) * 3);
+  color: var(--color-text-dim);
+}
+
+.upgrade-detail-skill {
+  color: var(--player-color, var(--color-text));
+  white-space: nowrap;
+}

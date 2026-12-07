@@ -1,0 +1,22 @@
+.stage-selector {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+}
+
+.stage-selector .stage-brief {
+  flex: 1;
+}
+
+.stage-selector-steps {
+  display: flex;
+  flex: none;
+  gap: calc(var(--u) * 2);
+}
+
+.stage-selector-step.menu-button {
+  width: calc(var(--u) * 16);
+  min-height: calc(var(--u) * 14);
+  padding: 0;
+}

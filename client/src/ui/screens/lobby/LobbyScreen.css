@@ -1,0 +1,42 @@
+.lobby-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+  min-height: 0;
+}
+
+.lobby-seats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--u) * 3);
+  min-height: 0;
+}
+
+.cb-ui[data-roomy="yes"] .lobby-body {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.cb-ui[data-layout="short"] .lobby-body {
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 140);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.cb-ui[data-layout="short"] .lobby-seats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.cb-ui[data-layout="portrait"] .lobby-body {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.cb-ui[data-layout="portrait"] .lobby-seats {
+  flex: none;
+  grid-template-columns: minmax(0, 1fr);
+}

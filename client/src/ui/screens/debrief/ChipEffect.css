@@ -1,0 +1,12 @@
+.chip-effect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(var(--u) * 3);
+  color: var(--color-text-dim);
+}
+
+.chip-effect-label {
+  color: var(--color-text);
+  white-space: nowrap;
+}

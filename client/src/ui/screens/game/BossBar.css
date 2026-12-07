@@ -1,0 +1,151 @@
+.boss-bar {
+  --boss-edge: var(--color-steel-300);
+  position: absolute;
+  bottom: calc(var(--u) * 4);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
+  width: calc(var(--u) * 240);
+  max-width: calc(100% - var(--u) * 216);
+  transform: translateX(-50%);
+  animation: boss-bar-enter 320ms steps(8) both;
+}
+
+@keyframes boss-bar-enter {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+
+  to {
+    clip-path: inset(0 -100vw 0 -100vw);
+  }
+}
+
+.boss-bar-head {
+  display: flex;
+  align-items: baseline;
+  align-self: center;
+  justify-content: center;
+  gap: 0 calc(var(--u) * 4);
+  width: max-content;
+  max-width: calc(100vw - var(--u) * 6);
+  padding: var(--u) calc(var(--u) * 4);
+  background: rgb(8 12 21 / 82%);
+}
+
+.boss-bar-name {
+  flex: none;
+  color: var(--color-text);
+  font-size: calc(var(--u) * 12);
+  line-height: calc(var(--u) * 12);
+}
+
+.boss-bar-epithet {
+  color: var(--color-steel-300);
+  white-space: nowrap;
+}
+
+.boss-bar-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+}
+
+.boss-bar-weakness {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 13);
+  height: calc(var(--u) * 13);
+  background: rgb(8 12 21 / 90%);
+  box-shadow: inset 0 0 0 var(--u) var(--boss-edge);
+}
+
+.boss-bar-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--u) * 9);
+  border: var(--u) solid var(--color-void);
+  background: var(--color-steel-800);
+  box-shadow: 0 0 0 var(--u) var(--boss-edge);
+}
+
+.boss-bar-under,
+.boss-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  box-shadow: inset 0 calc(var(--u) * -2) 0 rgb(5 7 13 / 30%);
+}
+
+.boss-bar-under {
+  right: 0;
+}
+
+.boss-bar-fill {
+  transition: width 220ms linear;
+}
+
+.boss-bar-pips {
+  display: flex;
+  flex: none;
+  gap: var(--u);
+}
+
+.boss-bar-pip {
+  width: calc(var(--u) * 4);
+  height: calc(var(--u) * 9);
+  border: var(--u) solid var(--color-void);
+  background: var(--color-steel-700);
+}
+
+.boss-bar-desperation {
+  --boss-edge: var(--color-crimson);
+}
+
+.boss-bar-desperation .boss-bar-name {
+  color: var(--color-crimson);
+  animation: boss-bar-rage 300ms steps(1) infinite;
+}
+
+.boss-bar-desperation .boss-bar-track {
+  animation: boss-bar-rage-edge 300ms steps(1) infinite;
+}
+
+@keyframes boss-bar-rage {
+  50% {
+    color: #ffffff;
+  }
+}
+
+@keyframes boss-bar-rage-edge {
+  50% {
+    box-shadow: 0 0 0 var(--u) var(--color-gold);
+  }
+}
+
+.cb-ui[data-layout="portrait"] .boss-bar {
+  right: calc(var(--u) * 3);
+  left: calc(var(--u) * 3);
+  width: auto;
+  max-width: none;
+  transform: none;
+}
+
+.cb-ui[data-layout="portrait"] .boss-bar {
+  bottom: calc(var(--u) * 3);
+  gap: var(--u);
+}
+
+.cb-ui[data-layout="portrait"] .boss-bar-epithet {
+  display: none;
+}
+
+.cb-ui[data-layout="portrait"] .boss-bar-name {
+  font-size: calc(var(--u) * 10);
+  line-height: calc(var(--u) * 10);
+}

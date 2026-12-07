@@ -1,0 +1,29 @@
+.connection-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  color: var(--color-text-dim);
+}
+
+.connection-indicator-good .pixel-icon {
+  color: var(--color-green);
+}
+
+.connection-indicator-fair .pixel-icon {
+  color: var(--color-gold);
+}
+
+.connection-indicator-poor .pixel-icon {
+  color: var(--color-crimson);
+}
+
+.connection-indicator-lost {
+  color: var(--color-crimson);
+  animation: connection-indicator-blink 600ms steps(1) infinite;
+}
+
+@keyframes connection-indicator-blink {
+  50% {
+    opacity: 0.25;
+  }
+}

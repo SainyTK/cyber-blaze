@@ -1,0 +1,78 @@
+.announcement {
+  --announce-color: var(--color-text);
+  --announce-size: calc(var(--u) * 20);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.announcement-stageIntro {
+  --announce-color: var(--color-text);
+  --announce-size: calc(var(--u) * 22);
+  --announce-rule: var(--color-gold);
+  --announce-band: rgb(5 7 13 / 78%);
+}
+
+.announcement-wave {
+  --announce-color: var(--color-gold);
+  --announce-size: calc(var(--u) * 26);
+}
+
+.announcement-bossName {
+  --announce-color: var(--color-crimson);
+  --announce-size: calc(var(--u) * 24);
+  --announce-rule: var(--color-crimson);
+  --announce-band: rgb(5 7 13 / 78%);
+}
+
+.announcement-phase {
+  --announce-color: var(--color-cyan);
+  --announce-size: calc(var(--u) * 16);
+}
+
+.announcement-stageClear {
+  --announce-color: var(--color-gold);
+  --announce-size: calc(var(--u) * 26);
+  --announce-rule: var(--hazard-stripes);
+  --announce-band: rgb(5 7 13 / 78%);
+}
+
+.announcement-coreDown {
+  --announce-color: #d9ecff;
+  --announce-size: calc(var(--u) * 30);
+  --announce-rule: var(--color-cold);
+}
+
+.announcement-squadWipe {
+  --announce-color: var(--color-crimson);
+  --announce-size: calc(var(--u) * 18);
+}
+
+.cb-ui[data-layout="portrait"] .announcement {
+  --announce-scale: 0.7;
+}
+
+.announcement-veil {
+  position: absolute;
+  inset: 0;
+  background: rgb(8 26 58 / 62%);
+  backdrop-filter: grayscale(1) contrast(1.15);
+  -webkit-backdrop-filter: grayscale(1) contrast(1.15);
+  animation: announcement-veil-drain 1400ms steps(10) both;
+}
+
+@keyframes announcement-veil-drain {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.cb-ui[data-layout="portrait"] .announcement .announcement-card,
+.cb-ui[data-layout="portrait"] .announcement .warning-banner {
+  top: 62%;
+}

@@ -1,0 +1,73 @@
+.loadout-card {
+  gap: calc(var(--u) * 3);
+}
+
+.loadout-card-ready {
+  --panel-fill: #0e1d22;
+}
+
+.loadout-card-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  min-height: calc(var(--u) * 10);
+}
+
+.loadout-card-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.loadout-card-points {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  color: var(--color-cyan);
+}
+
+.loadout-card-upgrades {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u);
+}
+
+.loadout-card-wide .loadout-card-upgrades {
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--u) * 110), 1fr));
+  gap: calc(var(--u) * 2) calc(var(--u) * 3);
+}
+
+.loadout-card-detail {
+  min-height: calc(var(--line-label) + var(--line-body) * 2);
+}
+
+.loadout-card > .ready-toggle {
+  margin-top: auto;
+}
+
+.cb-ui[data-layout="short"] .loadout-card,
+.cb-ui[data-layout="portrait"] .loadout-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+}
+
+.cb-ui[data-layout="short"] .loadout-card > *,
+.cb-ui[data-layout="portrait"] .loadout-card > * {
+  grid-column: 1 / -1;
+}
+
+.cb-ui[data-layout="short"] .loadout-card > .loadout-card-head,
+.cb-ui[data-layout="portrait"] .loadout-card > .loadout-card-head {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.cb-ui[data-layout="short"] .loadout-card > .ready-toggle,
+.cb-ui[data-layout="portrait"] .loadout-card > .ready-toggle {
+  grid-row: 1;
+  grid-column: 2;
+  margin-top: 0;
+}

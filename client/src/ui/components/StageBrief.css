@@ -1,0 +1,32 @@
+.stage-brief {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
+  min-width: 0;
+}
+
+.stage-brief-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--u) * 1) calc(var(--u) * 4);
+}
+
+.stage-brief-number {
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+.stage-brief-name {
+  color: var(--color-text);
+  font-size: calc(var(--u) * 12);
+  line-height: calc(var(--u) * 12);
+}
+
+.stage-brief-subtitle {
+  color: var(--color-steel-300);
+}
+
+.stage-brief-text {
+  color: var(--color-text-dim);
+}

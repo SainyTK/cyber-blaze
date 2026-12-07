@@ -1,0 +1,155 @@
+.bindings-editor {
+  --bindings-unit: var(--u, 2px);
+  --bindings-line: var(--color-steel-600, #263c5c);
+  --bindings-cyan: var(--color-cyan, #35e0ff);
+  --bindings-amber: var(--color-gold, #ffc83a);
+
+  container: bindings / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bindings-unit) * 6);
+  min-width: 0;
+  color: var(--color-text, #e6f0fc);
+  font-family: var(--font-label, "Courier New", monospace);
+  font-size: var(--text-label, 16px);
+  line-height: var(--line-label, 18px);
+}
+
+.bindings-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.bindings-table th,
+.bindings-table td {
+  padding: var(--bindings-unit);
+  border-bottom: 1px solid var(--bindings-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.bindings-table th {
+  padding: calc(var(--bindings-unit) * 3) calc(var(--bindings-unit) * 3)
+    calc(var(--bindings-unit) * 3) var(--bindings-unit);
+  color: var(--color-text-dim, #93abc9);
+  font-weight: 400;
+}
+
+.bindings-table thead th {
+  border-bottom: 2px solid var(--color-cyan-dim, #12647a);
+  color: var(--bindings-cyan);
+}
+
+.bindings-table thead th:nth-child(1) {
+  width: 18%;
+}
+
+.bindings-table thead th:nth-child(2) {
+  width: 22%;
+}
+
+.bindings-table thead th:nth-child(3) {
+  width: 28%;
+}
+
+.bindings-cell,
+.bindings-reset {
+  min-height: calc(var(--bindings-unit) * 18);
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bindings-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--bindings-unit) * 2);
+  width: 100%;
+  padding: calc(var(--bindings-unit) * 1.5);
+  text-align: left;
+}
+
+.bindings-key {
+  padding: var(--bindings-unit) calc(var(--bindings-unit) * 3);
+  border: 1px solid var(--color-steel-500, #37557f);
+  border-bottom-width: 3px;
+  background: var(--color-steel-800, #121c2c);
+  white-space: nowrap;
+}
+
+.bindings-reset {
+  padding: calc(var(--bindings-unit) * 2) calc(var(--bindings-unit) * 6);
+  border-color: var(--bindings-amber);
+  background: var(--color-steel-900, #0c131f);
+  color: var(--bindings-amber);
+}
+
+.bindings-cell:hover,
+.bindings-cell:focus-visible,
+.bindings-reset:hover,
+.bindings-reset:focus-visible {
+  border-color: var(--bindings-amber);
+  outline: none;
+}
+
+.bindings-cell[data-unbound="true"] {
+  padding-left: calc(var(--bindings-unit) * 4.5);
+  color: var(--color-text-faint, #5f7797);
+}
+
+.bindings-cell[data-capturing="true"] {
+  padding-left: calc(var(--bindings-unit) * 4.5);
+  border-color: var(--bindings-cyan);
+  background: var(--color-cold-deep, #081a3a);
+  color: var(--bindings-cyan);
+}
+
+.bindings-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@container bindings (max-width: 640px) {
+  .bindings-table,
+  .bindings-table tbody,
+  .bindings-table tr,
+  .bindings-table th,
+  .bindings-table td {
+    display: block;
+  }
+
+  .bindings-table thead {
+    display: none;
+  }
+
+  .bindings-table tr {
+    padding: calc(var(--bindings-unit) * 3) 0;
+    border-bottom: 1px solid var(--bindings-line);
+  }
+
+  .bindings-table tbody th {
+    padding: var(--bindings-unit);
+    border-bottom: 0;
+    color: var(--bindings-cyan);
+  }
+
+  .bindings-table td {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-items: center;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .bindings-table td::before {
+    content: attr(data-target);
+    padding-left: calc(var(--bindings-unit) * 4);
+    color: var(--color-text-dim, #93abc9);
+  }
+}

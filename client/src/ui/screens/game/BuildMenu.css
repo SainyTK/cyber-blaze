@@ -1,0 +1,140 @@
+.cb-ui .build-dismiss {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+  pointer-events: auto;
+}
+
+.build-menu {
+  position: fixed;
+  width: 0;
+  height: 0;
+  animation: build-menu-open 120ms steps(3) both;
+}
+
+@keyframes build-menu-open {
+  from {
+    transform: scale(0.4);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.build-menu-hub {
+  position: absolute;
+  top: calc(var(--u) * -9);
+  left: calc(var(--u) * -9);
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 18);
+  border: var(--u) solid var(--player-color, var(--color-cyan));
+  transform: rotate(45deg);
+}
+
+.cb-ui .build-plate {
+  --plate-edge: var(--color-steel-400);
+  --plate-fill: rgb(12 19 31 / 94%);
+  --plate-text: var(--color-text);
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--u);
+  width: calc(var(--u) * 58);
+  min-height: calc(var(--u) * 26);
+  padding: calc(var(--u) * 3);
+  background: var(--plate-edge);
+  clip-path: var(--clip-notch);
+  color: var(--plate-text);
+  text-align: center;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.build-plate::before {
+  content: "";
+  position: absolute;
+  inset: var(--u);
+  z-index: -1;
+  background: var(--plate-fill);
+  clip-path: var(--clip-notch-inner);
+}
+
+.build-plate-up {
+  bottom: calc(var(--u) * 15);
+  left: calc(var(--u) * -29);
+}
+
+.build-plate-down {
+  top: calc(var(--u) * 15);
+  left: calc(var(--u) * -29);
+}
+
+.build-plate-left {
+  right: calc(var(--u) * 31);
+  top: 0;
+  transform: translateY(-50%);
+}
+
+.build-plate-right {
+  left: calc(var(--u) * 31);
+  top: 0;
+  transform: translateY(-50%);
+}
+
+.build-plate-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 3);
+}
+
+.build-plate-detail {
+  color: var(--color-text-dim);
+}
+
+.cb-ui .build-plate-highlighted {
+  --plate-edge: var(--color-cyan);
+  --plate-fill: rgb(18 58 76 / 96%);
+  --plate-text: #ffffff;
+}
+
+@media (hover: hover) {
+  .cb-ui .build-plate:not(.build-plate-info):hover {
+    --plate-edge: var(--color-cyan);
+    --plate-text: #ffffff;
+  }
+}
+
+.cb-ui .build-plate[aria-disabled="true"] {
+  --plate-edge: var(--color-steel-600);
+  --plate-text: var(--color-text-faint);
+}
+
+.cb-ui .build-plate[aria-disabled="true"].build-plate-highlighted {
+  --plate-edge: var(--color-crimson-dim);
+}
+
+.build-plate[aria-disabled="true"] .crystal-count,
+.build-plate[aria-disabled="true"] .pixel-icon {
+  color: var(--color-text-faint);
+}
+
+.cb-ui .build-plate-info {
+  --plate-edge: var(--player-color, var(--color-steel-400));
+  pointer-events: none;
+}
+
+.build-menu-note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: var(--u) calc(var(--u) * 3);
+  background: var(--color-crimson);
+  color: var(--color-void);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}

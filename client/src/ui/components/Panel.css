@@ -1,0 +1,51 @@
+.panel {
+  --panel-edge: var(--color-steel-500);
+  --panel-fill: var(--color-steel-900);
+  --panel-accent: var(--color-steel-300);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: calc(var(--u) * 4);
+  background: var(--panel-edge);
+  clip-path: var(--clip-notch);
+  pointer-events: auto;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: var(--u);
+  z-index: -1;
+  background: var(--panel-fill);
+  clip-path: var(--clip-notch-inner);
+}
+
+.panel-player {
+  --panel-edge: var(--player-color, var(--color-steel-500));
+  --panel-accent: var(--player-color, var(--color-steel-300));
+}
+
+.panel-gold {
+  --panel-edge: var(--color-gold-dim);
+  --panel-accent: var(--color-gold);
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  margin-bottom: calc(var(--u) * 3);
+  padding-bottom: calc(var(--u) * 2);
+  border-bottom: var(--u) solid var(--color-steel-700);
+  color: var(--panel-accent);
+}
+
+.panel-title::before {
+  content: "";
+  flex: none;
+  width: calc(var(--u) * 2);
+  height: calc(var(--u) * 5);
+  background: var(--panel-accent);
+}

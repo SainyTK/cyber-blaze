@@ -1,0 +1,6 @@
+.pixel-icon {
+  display: block;
+  flex: none;
+  width: calc(var(--u) * var(--icon-columns));
+  height: calc(var(--u) * var(--icon-rows));
+}

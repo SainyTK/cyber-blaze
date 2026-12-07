@@ -1,0 +1,35 @@
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 4) calc(var(--u) * 8);
+}
+
+.settings-controls {
+  grid-column: 1 / -1;
+}
+
+.cb-ui[data-layout="portrait"] .settings-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.settings-heading {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  margin-bottom: var(--u);
+  color: var(--color-steel-300);
+}
+
+.settings-heading::before {
+  content: "";
+  flex: none;
+  width: calc(var(--u) * 2);
+  height: calc(var(--u) * 5);
+  background: var(--color-steel-300);
+}

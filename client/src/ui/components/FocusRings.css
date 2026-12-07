@@ -1,0 +1,35 @@
+.focus-rings {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.focus-ring {
+  position: fixed;
+}
+
+.focus-ring::before {
+  --ring-paint: var(--ring-color, var(--color-cyan));
+  --ring-arm: calc(var(--u) * 5);
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -2);
+  background:
+    linear-gradient(var(--ring-paint) 0 0) left top / var(--ring-arm) var(--u),
+    linear-gradient(var(--ring-paint) 0 0) left top / var(--u) var(--ring-arm),
+    linear-gradient(var(--ring-paint) 0 0) right top / var(--ring-arm) var(--u),
+    linear-gradient(var(--ring-paint) 0 0) right top / var(--u) var(--ring-arm),
+    linear-gradient(var(--ring-paint) 0 0) left bottom / var(--ring-arm) var(--u),
+    linear-gradient(var(--ring-paint) 0 0) left bottom / var(--u) var(--ring-arm),
+    linear-gradient(var(--ring-paint) 0 0) right bottom / var(--ring-arm) var(--u),
+    linear-gradient(var(--ring-paint) 0 0) right bottom / var(--u) var(--ring-arm);
+  background-repeat: no-repeat;
+  animation: focus-ring-pulse 640ms steps(1) infinite;
+}
+
+@keyframes focus-ring-pulse {
+  50% {
+    inset: calc(var(--u) * -3);
+  }
+}

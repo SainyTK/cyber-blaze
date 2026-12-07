@@ -1,0 +1,65 @@
+.cb-ui .upgrade-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-content: start;
+  align-items: center;
+  gap: 0 calc(var(--u) * 2);
+  min-height: calc(var(--u) * 11);
+  padding: var(--u) calc(var(--u) * 2);
+  background: var(--color-steel-800);
+  box-shadow: inset 0 0 0 var(--u) var(--color-steel-700);
+  text-align: left;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.cb-ui .upgrade-row[data-nav-focused] {
+  background: var(--color-steel-700);
+  box-shadow: inset 0 0 0 var(--u) var(--player-color, var(--color-cyan));
+}
+
+@media (hover: hover) {
+  .cb-ui .upgrade-row:hover {
+    background: var(--color-steel-700);
+    box-shadow: inset 0 0 0 var(--u) var(--player-color, var(--color-cyan));
+  }
+}
+
+.upgrade-row-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.upgrade-row-pips {
+  display: flex;
+  gap: var(--u);
+}
+
+.upgrade-row-pip {
+  width: calc(var(--u) * 4);
+  height: calc(var(--u) * 6);
+  background: var(--color-steel-600);
+}
+
+.upgrade-row-pip-on {
+  background: var(--player-color, var(--color-cyan));
+}
+
+.upgrade-row-cost {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--u);
+  min-width: calc(var(--u) * 16);
+  color: var(--color-cyan);
+}
+
+.upgrade-row[aria-disabled="true"] .upgrade-row-cost,
+.upgrade-row[aria-disabled="true"] .upgrade-row-name {
+  color: var(--color-text-faint);
+}
+
+.upgrade-row-description {
+  grid-column: 1 / -1;
+}

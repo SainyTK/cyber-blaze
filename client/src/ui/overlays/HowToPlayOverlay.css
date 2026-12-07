@@ -1,0 +1,81 @@
+.how-to-play-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 4) calc(var(--u) * 8);
+}
+
+.cb-ui[data-layout="portrait"] .how-to-play-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.how-to-play-heading {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  margin-bottom: calc(var(--u) * 2);
+  color: var(--color-steel-300);
+}
+
+.how-to-play-heading::before {
+  content: "";
+  flex: none;
+  width: calc(var(--u) * 2);
+  height: calc(var(--u) * 5);
+  background: var(--color-steel-300);
+}
+
+.cb-ui .how-to-play-rules {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 3);
+  counter-reset: rule;
+}
+
+.how-to-play-rules li {
+  display: flex;
+  gap: calc(var(--u) * 3);
+  color: var(--color-text);
+  counter-increment: rule;
+}
+
+.how-to-play-rules li::before {
+  content: counter(rule);
+  flex: none;
+  width: calc(var(--u) * 9);
+  background: var(--color-steel-600);
+  color: var(--color-gold);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  text-align: center;
+}
+
+.how-to-play-controls {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.how-to-play-controls th,
+.how-to-play-controls td {
+  height: calc(var(--u) * 11);
+  padding: 0 calc(var(--u) * 2);
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.how-to-play-controls thead th {
+  color: var(--color-text-faint);
+}
+
+.how-to-play-controls th[scope="row"] {
+  padding-left: 0;
+  color: var(--color-text-dim);
+}
+
+.how-to-play-controls tbody tr:nth-child(odd) {
+  background: var(--color-steel-800);
+}
+
+.how-to-play-controls td {
+  color: var(--color-cyan);
+}

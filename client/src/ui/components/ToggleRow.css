@@ -1,0 +1,39 @@
+.cb-ui .toggle-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  width: 100%;
+  min-height: var(--control-height);
+  pointer-events: auto;
+}
+
+.toggle-row-label {
+  flex: 1;
+  color: var(--color-text-dim);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.toggle-row-state {
+  flex: none;
+  min-width: calc(var(--u) * 28);
+  padding: calc(var(--u) * 2) calc(var(--u) * 4);
+  background: var(--color-steel-800);
+  box-shadow: inset 0 0 0 var(--u) var(--color-steel-600);
+  color: var(--color-text-faint);
+  text-align: center;
+}
+
+.toggle-row-state-on {
+  color: var(--color-green);
+}
+
+.toggle-row[data-nav-focused] .toggle-row-state {
+  box-shadow: inset 0 0 0 var(--u) var(--color-cyan);
+}
+
+@media (hover: hover) {
+  .toggle-row:hover .toggle-row-state {
+    box-shadow: inset 0 0 0 var(--u) var(--color-cyan);
+  }
+}

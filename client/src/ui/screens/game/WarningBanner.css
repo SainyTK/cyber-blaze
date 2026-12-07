@@ -1,0 +1,90 @@
+.warning-banner {
+  position: absolute;
+  top: 36%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgb(70 6 14 / 88%);
+  transform: translateY(-50%);
+  animation:
+    warning-banner-open 200ms steps(4) both,
+    warning-banner-flash 500ms steps(1) infinite;
+}
+
+.announcement-timed .warning-banner {
+  animation:
+    warning-banner-open 200ms steps(4) both,
+    warning-banner-flash 500ms steps(1) infinite,
+    warning-banner-close 200ms steps(4) calc(var(--announce-seconds) * 1s - 200ms) forwards;
+}
+
+@keyframes warning-banner-open {
+  from {
+    clip-path: inset(50% 0 50% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes warning-banner-close {
+  to {
+    clip-path: inset(50% 0 50% 0);
+  }
+}
+
+@keyframes warning-banner-flash {
+  50% {
+    background: rgb(150 14 28 / 88%);
+  }
+}
+
+.warning-banner-stripes {
+  height: calc(var(--u) * 6);
+  background: var(--hazard-stripes);
+  animation: warning-banner-stripes-scroll 700ms linear infinite;
+}
+
+.warning-banner-stripes-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes warning-banner-stripes-scroll {
+  to {
+    background-position-x: calc(var(--u) * 8.4853);
+  }
+}
+
+.warning-banner-track {
+  overflow: hidden;
+  padding: calc(var(--u) * 3) 0;
+}
+
+.warning-banner-run {
+  display: flex;
+  width: max-content;
+  color: var(--color-gold);
+  font-size: calc(var(--u) * 24 * var(--announce-scale, 1));
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: calc(var(--u) * 2) calc(var(--u) * 2) 0 var(--color-void);
+  animation: warning-banner-run-scroll 5s linear infinite;
+}
+
+.warning-banner-run span {
+  padding-right: calc(var(--u) * 16);
+}
+
+@keyframes warning-banner-run-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.warning-banner-subtitle {
+  padding-bottom: calc(var(--u) * 3);
+  color: #ffffff;
+  text-align: center;
+}

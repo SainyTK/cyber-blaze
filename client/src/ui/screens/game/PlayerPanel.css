@@ -1,0 +1,189 @@
+.player-panel {
+  --hud-margin: calc(var(--u) * 3);
+  --touch-pause-reserve: 56px;
+  position: absolute;
+  display: flex;
+  align-items: stretch;
+  gap: calc(var(--u) * 2);
+  width: calc(var(--u) * 98);
+  padding: calc(var(--u) * 2);
+  background: rgb(8 12 21 / 82%);
+  box-shadow: inset 0 0 0 var(--u) var(--color-steel-600);
+}
+
+.player-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--u) * 2);
+  background: var(--player-color);
+}
+
+.player-panel-top-left {
+  top: calc(var(--hud-margin) + var(--safe-top));
+  left: calc(var(--hud-margin) + var(--safe-left));
+}
+
+.player-panel-top-right {
+  top: calc(var(--hud-margin) + var(--safe-top));
+  right: calc(var(--hud-margin) + var(--safe-right));
+}
+
+.player-panel-bottom-left {
+  bottom: var(--hud-margin);
+  left: calc(var(--hud-margin) + var(--safe-left));
+}
+
+.player-panel-bottom-right {
+  right: calc(var(--hud-margin) + var(--safe-right));
+  bottom: var(--hud-margin);
+}
+
+.player-panel-under-left {
+  top: calc(var(--hud-margin) + var(--safe-top) + var(--u) * 34);
+  left: calc(var(--hud-margin) + var(--safe-left));
+}
+
+.player-panel-under-right {
+  top: calc(var(--hud-margin) + var(--safe-top) + var(--u) * 34);
+  right: calc(var(--hud-margin) + var(--safe-right));
+}
+
+.player-panel-top-right,
+.player-panel-bottom-right,
+.player-panel-under-right {
+  flex-direction: row-reverse;
+}
+
+.player-panel-top-right::before,
+.player-panel-bottom-right::before,
+.player-panel-under-right::before {
+  right: 0;
+  left: auto;
+}
+
+.player-panel-face {
+  position: relative;
+  flex: none;
+  margin-left: calc(var(--u) * 2);
+}
+
+.player-panel-top-right .player-panel-face,
+.player-panel-bottom-right .player-panel-face,
+.player-panel-under-right .player-panel-face {
+  margin-right: calc(var(--u) * 2);
+  margin-left: 0;
+}
+
+.player-panel-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--u);
+  min-width: 0;
+}
+
+.player-panel-top {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  height: calc(var(--u) * 9);
+}
+
+.player-panel-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--player-color);
+  white-space: nowrap;
+}
+
+.player-panel-main > .hud-bar {
+  flex: none;
+}
+
+.player-panel-bottom {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+}
+
+.player-panel-down-mark {
+  flex: none;
+  color: var(--color-crimson);
+  animation: player-panel-blink 500ms steps(1) infinite;
+}
+
+.player-panel-down .portrait img {
+  filter: grayscale(1) brightness(0.6);
+}
+
+.player-panel-down .player-panel-name {
+  color: var(--color-text-faint);
+}
+
+.player-panel-lost .player-panel-main {
+  opacity: 0.4;
+}
+
+.player-panel-lost .portrait img {
+  filter: grayscale(1) brightness(0.4);
+}
+
+.player-panel-lost-mark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--color-crimson);
+  animation: player-panel-blink 600ms steps(1) infinite;
+}
+
+@keyframes player-panel-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.player-panel-compact {
+  width: calc(var(--u) * 62);
+  padding: var(--u) calc(var(--u) * 2);
+}
+
+.player-panel-compact .player-panel-top {
+  height: calc(var(--u) * 8);
+}
+
+.player-panel-compact .hud-bar {
+  height: calc(var(--u) * 5);
+}
+
+.player-panel-compact .hud-bar-energy {
+  height: calc(var(--u) * 4);
+}
+
+.player-panel-compact .skill-icon {
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 6);
+}
+
+.player-panel-compact .skill-icon-numeral,
+.player-panel-compact .element-icon {
+  display: none;
+}
+
+.player-panel-compact.player-panel-under-left,
+.player-panel-compact.player-panel-under-right {
+  top: calc(var(--hud-margin) + var(--safe-top) + var(--u) * 34);
+}
+
+.game-screen-touch-pause .player-panel-top-right,
+.game-screen-touch-pause .player-panel-under-right {
+  right: calc(var(--hud-margin) + var(--safe-right) + var(--touch-pause-reserve));
+}
+
+.cb-ui:not([data-layout="portrait"]) .player-panel-compact {
+  width: calc(var(--u) * 84);
+}

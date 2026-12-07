@@ -1,0 +1,9 @@
+.pause-overlay {
+  max-width: calc(var(--u) * 150);
+}
+
+.pause-menu {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
+}

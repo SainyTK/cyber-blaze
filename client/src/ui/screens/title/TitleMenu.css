@@ -1,0 +1,9 @@
+.title-menu {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
+}
+
+.title-menu .menu-button {
+  justify-content: flex-start;
+}

@@ -1,0 +1,7 @@
+.crystal-count {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  color: var(--color-gold);
+  white-space: nowrap;
+}

@@ -1,0 +1,7 @@
+.seat-tag {
+  flex: none;
+  padding: 0 calc(var(--u) * 2);
+  background: var(--player-color, var(--color-steel-300));
+  color: var(--color-void);
+  white-space: nowrap;
+}

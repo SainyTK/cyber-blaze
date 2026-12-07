@@ -1,0 +1,44 @@
+.chip-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(var(--u) * 2) calc(var(--u) * 4);
+}
+
+.chip-picker-options {
+  display: flex;
+  flex: none;
+  gap: calc(var(--u) * 2);
+}
+
+.cb-ui .chip-picker-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 20);
+  height: var(--control-height);
+  background: var(--color-steel-800);
+  box-shadow: inset 0 0 0 var(--u) var(--color-steel-500);
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.cb-ui .chip-picker-option[aria-pressed="true"] {
+  background: var(--color-steel-600);
+  box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--color-gold);
+}
+
+.cb-ui .chip-picker-option[data-nav-focused] {
+  background: var(--color-steel-700);
+}
+
+@media (hover: hover) {
+  .cb-ui .chip-picker-option:hover {
+    background: var(--color-steel-700);
+  }
+}
+
+.chip-picker-effect {
+  flex: 1;
+  min-width: calc(var(--u) * 60);
+}

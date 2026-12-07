@@ -1,0 +1,50 @@
+.ending-ranks {
+  flex: 1;
+  align-self: center;
+  max-width: calc(var(--u) * 460);
+  max-height: 100%;
+  margin: 0 auto;
+}
+
+.cb-ui .ending-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--u) * 200)), 1fr));
+  gap: calc(var(--u) * 2) calc(var(--u) * 8);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.ending-row {
+  --rank-size: calc(var(--u) * 18);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  min-width: 0;
+  min-height: calc(var(--u) * 20);
+  padding: 0 calc(var(--u) * 3);
+  background: var(--color-steel-800);
+}
+
+.ending-row-number {
+  flex: none;
+  color: var(--color-gold);
+}
+
+.ending-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: calc(var(--u) * 12);
+  line-height: calc(var(--u) * 12);
+  white-space: nowrap;
+}
+
+.ending-row-score {
+  flex: none;
+  color: var(--color-text-dim);
+}
+
+.ending-row-blank {
+  flex: none;
+  width: var(--rank-size);
+}

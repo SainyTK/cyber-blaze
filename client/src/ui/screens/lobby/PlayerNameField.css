@@ -1,0 +1,22 @@
+.cb-ui .player-name-field {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: calc(var(--u) * 10);
+  padding: 0 var(--u);
+  border-bottom: var(--u) solid var(--color-steel-600);
+  color: var(--color-text);
+  cursor: text;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.cb-ui .player-name-field[data-nav-focused] {
+  border-bottom-color: var(--player-color, var(--color-cyan));
+}
+
+.cb-ui .player-name-field:focus {
+  border-bottom-color: var(--color-cyan);
+  background: var(--color-steel-700);
+}

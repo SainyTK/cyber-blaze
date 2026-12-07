@@ -1,0 +1,19 @@
+.connection-notice {
+  min-height: var(--line-label);
+  color: var(--color-text-dim);
+}
+
+.connection-notice-busy {
+  color: var(--color-cyan);
+  animation: connection-notice-blink 700ms steps(1) infinite;
+}
+
+.connection-notice-error {
+  color: var(--color-crimson);
+}
+
+@keyframes connection-notice-blink {
+  50% {
+    opacity: 0.3;
+  }
+}

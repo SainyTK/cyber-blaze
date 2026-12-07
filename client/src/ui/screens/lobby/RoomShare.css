@@ -1,0 +1,37 @@
+.room-share {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+}
+
+.room-share-label {
+  flex: none;
+  color: var(--color-text-dim);
+}
+
+.room-share-code {
+  flex: none;
+  color: var(--color-gold);
+  font-size: var(--text-title);
+  line-height: var(--text-title);
+  letter-spacing: 0.12em;
+}
+
+.room-share-link {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-dim);
+  white-space: nowrap;
+}
+
+.room-share-copy.menu-button {
+  padding: 0 calc(var(--u) * 4);
+}
+
+.cb-ui[data-layout="portrait"] .room-share-label,
+.cb-ui[data-layout="portrait"] .room-share-link {
+  display: none;
+}
